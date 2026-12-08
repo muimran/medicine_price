@@ -350,7 +350,8 @@ def closest_name(brand, rows):
     strengths = sorted(names[best], key=nums)
     units = {re.sub(r"^[\d\.]+\s*", "", s) for s in strengths}
     if len(units) == 1 and all(re.match(r"^[\d\.]+\s*\S+$", s) for s in strengths):
-        return f"{best} {'/'.join(re.match(r'^[\d.]+', s).group(0) for s in strengths)} {units.pop()}"
+        figures = "/".join(re.match(r"^[\d.]+", x).group(0) for x in strengths)
+        return f"{best} {figures} {units.pop()}"
     return f"{best} {' / '.join(strengths)}".strip()
 
 
@@ -870,6 +871,7 @@ def main():
                 entries.append(("product", p))
                 if not fetcher.wayback_disabled:
                     wayback_update(fetcher, store, p)
+                    store.save()   # save as we go, so an interrupted run resumes where it stopped
             if nf:
                 log(f"  {entry['brand']}: {nf['note']}")
                 entries.append(("nf", nf))
