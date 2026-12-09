@@ -776,9 +776,9 @@ def build_rows(results, store, arogga):
             if ordered:
                 for r in snaps[ordered[-1]]:
                     unit = r["price_type"] == "unit"
-                    prices.append(dict(item_no=item_no, generic=r["generic"] or gen, brand=r["brand"] or prod["name"],
-                                       strength=r["strength"] or prod["strength"],
-                                       form=r["form"] or base_form(prod["form"]),
+                    # name / strength / form from today's page: old page titles are laid out differently
+                    prices.append(dict(item_no=item_no, generic=r["generic"] or gen, brand=prod["name"],
+                                       strength=prod["strength"], form=base_form(prod["form"]),
                                        manufacturer=r["manufacturer"] or prod["manufacturer"],
                                        unit_price_bdt=r["price_bdt"] if unit else "",
                                        pack_size=r["pack_size"] if unit else r["price_type"],
