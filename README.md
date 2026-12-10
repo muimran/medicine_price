@@ -32,9 +32,7 @@ Python 3 standard library only. A Wayback run only fetches snapshots that are no
 back-offs of 30 / 90 / 180 s after errors; after 3 failed requests in a row the run carries on without
 the Wayback Machine. Raw Wayback responses are cached in `.cache/` (not committed).
 
-Status (8 Dec 2026): the cloud session that built the script could not reach web.archive.org (the archive
-resets the connection), so items 6–30 have live MedEx and Arogga prices but no old prices yet. Run the
-script once from a machine that can reach the Wayback Machine to fill them in.
+Status (10 Dec 2026): all 30 items done. 72 of 88 products have an archived old price (218 Wayback snapshots, run from a Mac because the archive blocks the cloud session); 32 products rose in price. `report.html` shows everything with links (build it with `python3 scripts/make_report.py`).
 
 ## Method
 
