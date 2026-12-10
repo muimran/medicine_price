@@ -77,15 +77,11 @@ details table{{border:0;border-radius:0;margin-bottom:12px}} .nf{{font-size:13px
 .note{{font-size:13px;color:var(--muted)}}
 </style></head><body><main>
 <h1>Medicine prices in Bangladesh: then and now</h1>
-<p class="sub">Old prices from archived MedEx pages (Wayback Machine), current prices from MedEx and Arogga, checked {e(checked)}.
-Every price links to its source.</p>
-<div class="tiles">
-<div class="tile"><b>{len(items)}</b><span>medicines in the list</span></div>
-<div class="tile"><b>{len(comparison)}</b><span>products priced on MedEx</span></div>
-<div class="tile"><b>{len(with_old)}</b><span>with an archived old price</span></div>
-<div class="tile"><b>{len(changed)}</b><span>price changes found</span></div>
-<div class="tile"><b>{sum(len(v) for v in notfound.values())}</b><span>brands not on MedEx</span></div>
-</div>
+<p class="sub">This page compares what common medicines cost in Bangladesh in the past with what they cost today.
+Old prices come from saved copies of the MedEx medicine directory on the Internet Archive (Wayback Machine). Today's prices
+come from MedEx and the online pharmacy Arogga, checked on {e(checked)}. The list covers 30 everyday medicines, such as
+paracetamol, diabetes medicines and insulin. Shaded rows are medicines that now cost more. Every price links to where it came
+from, so you can check it yourself. Prices are in taka, per tablet or per pack.</p>
 <h2>Price changes</h2>""")
     if changed:
         w("<table><tr><th>Item</th><th>Product</th><th>Price for</th><th class=n>Old price</th><th class=n>MedEx today</th>"
