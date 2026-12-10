@@ -101,7 +101,7 @@ from, so you can check it yourself. Prices are in taka, per tablet or per pack.<
         rows, nf = by_item.get(str(no), []), notfound.get(str(no), [])
         nch = sum(1 for r in rows if r["old_price_bdt"] and abs(float(r["change_bdt"] or 0)) >= 0.005)
         tag = f" · <span class=up>{nch} price change{'s' if nch > 1 else ''}</span>" if nch else ""
-        w(f"<details{' open' if nch else ''}><summary>{no}. {e(name)} <span class=note>({len(rows)} products"
+        w(f"<details><summary>{no}. {e(name)} <span class=note>({len(rows)} products"
           f"{', ' + str(len(nf)) + ' not on MedEx' if nf else ''})</span>{tag}</summary>")
         if rows:
             w("<table><tr><th>Product</th><th>Price for</th><th class=n>Oldest archived</th><th class=n>MedEx today</th>"
